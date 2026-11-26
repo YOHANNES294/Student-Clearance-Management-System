@@ -1,0 +1,235 @@
+/* Global College Institutional Design System */
+:root {
+    --gc-primary: #1e3a8a;
+    --gc-primary-dark: #172554;
+    --gc-primary-light: #3b82f6;
+    --gc-secondary: #0f172a;
+    --gc-accent: #0284c7;
+    --gc-success: #10b981;
+    --gc-warning: #f59e0b;
+    --gc-danger: #ef4444;
+    --gc-bg: #f8fafc;
+    --gc-card-bg: #ffffff;
+    --gc-text: #1e293b;
+    --gc-text-muted: #64748b;
+    --gc-border: #e2e8f0;
+}
+
+body {
+    background-color: var(--gc-bg);
+    color: var(--gc-text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", "Nyala", "Abyssinica SIL", sans-serif;
+    min-height: 100vh;
+}
+
+/* Institutional Navbar & Brand */
+.gc-navbar {
+    background-color: var(--gc-primary);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.gc-brand {
+    font-weight: 700;
+    font-size: 1.25rem;
+    color: #ffffff !important;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.gc-brand-badge {
+    background: rgba(255, 255, 255, 0.15);
+    padding: 0.2rem 0.6rem;
+    border-radius: 4px;
+    font-size: 0.75rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* Sidebar Styling */
+.gc-sidebar {
+    background-color: #ffffff;
+    border-right: 1px solid var(--gc-border);
+    min-height: calc(100vh - 65px);
+    width: 260px;
+}
+
+.gc-sidebar .nav-link {
+    color: var(--gc-text);
+    font-weight: 500;
+    padding: 0.75rem 1.25rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    border-radius: 6px;
+    margin: 0.15rem 0.5rem;
+    transition: all 0.2s ease-in-out;
+}
+
+.gc-sidebar .nav-link:hover {
+    background-color: #eff6ff;
+    color: var(--gc-primary);
+}
+
+.gc-sidebar .nav-link.active {
+    background-color: var(--gc-primary);
+    color: #ffffff;
+}
+
+/* Card Enhancements */
+.gc-card {
+    background: var(--gc-card-bg);
+    border: 1px solid var(--gc-border);
+    border-radius: 10px;
+    box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.05);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.gc-stat-card {
+    border-left: 4px solid var(--gc-primary);
+}
+.gc-stat-card.success { border-left-color: var(--gc-success); }
+.gc-stat-card.warning { border-left-color: var(--gc-warning); }
+.gc-stat-card.danger { border-left-color: var(--gc-danger); }
+
+/* Progress Timeline (15 Stages) */
+.progress-tracker {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.stage-pill {
+    flex: 1 1 calc(20% - 0.5rem);
+    min-width: 170px;
+    padding: 0.75rem;
+    border-radius: 8px;
+    background: #ffffff;
+    border: 1px solid var(--gc-border);
+    display: flex;
+    align-items: flex-start;
+    gap: 0.5rem;
+    font-size: 0.85rem;
+    position: relative;
+}
+
+.stage-pill.status-APPROVED {
+    border-color: #a7f3d0;
+    background: #ecfdf5;
+}
+
+.stage-pill.status-PENDING {
+    border-color: #bfdbfe;
+    background: #eff6ff;
+    box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.3);
+}
+
+.stage-pill.status-REJECTED {
+    border-color: #fecaca;
+    background: #fef2f2;
+}
+
+.stage-pill.status-LOCKED {
+    opacity: 0.65;
+    background: #f8fafc;
+}
+
+.stage-number {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 0.75rem;
+    flex-shrink: 0;
+}
+
+.status-APPROVED .stage-number { background: var(--gc-success); color: #fff; }
+.status-PENDING .stage-number { background: var(--gc-primary); color: #fff; }
+.status-REJECTED .stage-number { background: var(--gc-danger); color: #fff; }
+.status-LOCKED .stage-number { background: #cbd5e1; color: #475569; }
+
+/* Status Badges */
+.badge-status {
+    padding: 0.35rem 0.65rem;
+    font-weight: 600;
+    border-radius: 4px;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+}
+.badge-status-SUBMITTED { background: #e0f2fe; color: #0369a1; }
+.badge-status-IN_PROGRESS { background: #eff6ff; color: #1d4ed8; }
+.badge-status-APPROVED, .badge-status-COMPLETED { background: #dcfce7; color: #15803d; }
+.badge-status-REJECTED { background: #fee2e2; color: #b91c1c; }
+.badge-status-APPEAL_PENDING { background: #fef3c7; color: #b45309; }
+.badge-status-APPEAL_APPROVED { background: #ecfdf5; color: #047857; }
+
+/* Table styling */
+.table-custom {
+    border-collapse: separate;
+    border-spacing: 0;
+    width: 100%;
+}
+.table-custom th {
+    background-color: #f1f5f9;
+    color: #475569;
+    font-weight: 600;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    padding: 0.75rem 1rem;
+    border-bottom: 2px solid var(--gc-border);
+}
+.table-custom td {
+    padding: 0.85rem 1rem;
+    border-bottom: 1px solid var(--gc-border);
+    vertical-align: middle;
+}
+.table-custom tr:hover td {
+    background-color: #f8fafc;
+}
+
+/* Certificate Styles */
+.certificate-container {
+    background: #ffffff;
+    border: 12px solid #1e3a8a;
+    padding: 3rem;
+    max-width: 860px;
+    margin: 2rem auto;
+    position: relative;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+}
+.certificate-inner-border {
+    border: 2px dashed #93c5fd;
+    padding: 2.5rem;
+    text-align: center;
+}
+.certificate-header {
+    border-bottom: 2px solid #1e3a8a;
+    padding-bottom: 1.5rem;
+    margin-bottom: 2rem;
+}
+.certificate-title {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 2.25rem;
+    color: #1e3a8a;
+    font-weight: bold;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+@media print {
+    body { background: #fff !important; }
+    .no-print { display: none !important; }
+    .certificate-container {
+        border-width: 8px;
+        box-shadow: none;
+        margin: 0;
+        max-width: 100%;
+        page-break-inside: avoid;
+    }
+}

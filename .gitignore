@@ -1,0 +1,10 @@
+/storage/receipts/*
+!/storage/receipts/.gitkeep
+/storage/certificates/*
+!/storage/certificates/.gitkeep
+/storage/logs/*
+!/storage/logs/.gitkeep
+/storage/backups/*
+!/storage/backups/.gitkeep
+/storage/*.sqlite
+.env
