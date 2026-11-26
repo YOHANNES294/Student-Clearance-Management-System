@@ -36,6 +36,7 @@ Router::get('/', function (Request $req) {
 
 // Language Switcher
 Router::get('/lang/{locale}', [LanguageController::class, 'switchLocale']);
+Router::get('/locale/{locale}', [LanguageController::class, 'switchLocale']);
 
 // Public Certificate Verification
 Router::get('/verify/{token}', [PublicVerificationController::class, 'verify']);

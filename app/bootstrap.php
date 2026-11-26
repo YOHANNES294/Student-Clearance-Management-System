@@ -27,6 +27,10 @@ spl_autoload_register(function (string $class): void {
     }
 });
 
+// Load I18n helper and global translation function
+require_once APP_PATH . '/Helpers/I18n.php';
+require_once APP_PATH . '/Helpers/helpers.php';
+
 // Load environment variables
 \App\Helpers\Env::load(BASE_PATH . '/.env');
 

@@ -37,11 +37,17 @@ class Request
         $uri = $this->server['REQUEST_URI'] ?? '/';
         $path = parse_url($uri, PHP_URL_PATH) ?? '/';
 
-        // Strip subdirectories if hosted under subdirectory e.g. /SCMSAG/public/
+        // Strip subdirectories only if hosted under actual subdirectory e.g. /SCMSAG/public/
         $scriptName = $this->server['SCRIPT_NAME'] ?? '';
-        $baseDir = dirname($scriptName);
-        if ($baseDir !== '/' && $baseDir !== '\\' && str_starts_with($path, $baseDir)) {
-            $path = substr($path, strlen($baseDir));
+        if (str_ends_with($scriptName, '.php')) {
+            $baseDir = str_replace('\\', '/', dirname($scriptName));
+            if ($baseDir !== '' && $baseDir !== '/' && $baseDir !== '.') {
+                if (str_starts_with($path, $baseDir . '/')) {
+                    $path = substr($path, strlen($baseDir));
+                } elseif ($path === $baseDir) {
+                    $path = '/';
+                }
+            }
         }
 
         return '/' . ltrim($path, '/');

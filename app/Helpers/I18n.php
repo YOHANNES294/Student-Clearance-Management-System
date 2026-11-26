@@ -73,10 +73,3 @@ class I18n
     }
 }
 
-// Global translation function
-if (!function_exists('__')) {
-    function __(string $key, array $replace = []): string
-    {
-        return \App\Helpers\I18n::trans($key, $replace);
-    }
-}
