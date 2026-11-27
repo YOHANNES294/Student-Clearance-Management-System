@@ -6,7 +6,7 @@ return [
     // App & Brand
     'app_name' => 'Koolleejjii Gloobaal Amboo',
     'app_title' => 'Sirna Bulchiinsa Qulqullina Barattootaa',
-    'app_short_name' => 'Qulqullina Koolleejjii',
+    'app_short_name' => 'Qulqullina Giiloobaal',
     'campus_title' => 'Kaampaasii Amboo • Oromiyaa, Itoophiyaa',
     'official_digital_service' => 'Tajaajila Dijitaalaa Ofiishinaa',
     'brand_description' => 'Sirna ammayyaa, amansiisaafi giddugaleessaa waraqaa qulqullinaa harkaatiin hojjetamu bakka buusuun, biiroolee 15 heeyyama qaban biratti mirkaneessa dijitaalaa tartiibaan kennuudha.',
@@ -119,7 +119,7 @@ return [
     'status_in_progress' => 'Adeemsa Irra Jira',
     'status_rejected' => 'Sababaan Kufaa Ta\'e',
     'status_appealed' => 'Oliyyannoo Irra Jira',
-    'status_approved' => '100% Mirkanaa\'eera',
+    'status_approved' => "Ragga'eera",
     'status_completed' => 'Qulqullinni Xumurameera',
     'status_submitted' => 'Dhiyaateera',
     'status_draft' => 'Wixinee',

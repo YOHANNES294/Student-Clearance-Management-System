@@ -145,6 +145,101 @@
     </div>
 </div>
 
+<!-- Authoritative Institutional Records Verification Box -->
+<?php if (!empty($verification) && !empty($verification['snapshot'])): ?>
+    <?php 
+        $snap = $verification['snapshot'];
+        $items = $verification['record_items'] ?? [];
+        $isClear = ($snap['verification_status'] === 'CLEAR');
+        $isOutstanding = ($snap['verification_status'] === 'OUTSTANDING');
+        $isUnavailable = ($snap['verification_status'] === 'UNAVAILABLE');
+    ?>
+    <div class="card gc-card shadow-sm mb-4 border-<?= $isClear ? 'success' : ($isOutstanding ? 'danger' : 'warning') ?>">
+        <div class="card-header bg-white py-3 border-bottom d-flex flex-wrap justify-content-between align-items-center gap-2">
+            <div class="d-flex align-items-center gap-2">
+                <i class="bi bi-hdd-network-fill fs-5 text-<?= $isClear ? 'success' : ($isOutstanding ? 'danger' : 'warning') ?>"></i>
+                <h5 class="fw-bold mb-0 text-dark">
+                    Institutional Source Verification: <span class="text-primary"><?= htmlspecialchars($snap['source_system_name'], ENT_QUOTES, 'UTF-8') ?></span>
+                </h5>
+            </div>
+            <div class="d-flex align-items-center gap-2">
+                <form action="/office/requests/<?= $req['id'] ?>/refresh-verification" method="POST" class="m-0">
+                    <?= \App\Helpers\Csrf::field() ?>
+                    <button type="submit" class="btn btn-sm btn-outline-primary d-flex align-items-center gap-1 shadow-sm" title="Re-query source system">
+                        <i class="bi bi-arrow-repeat"></i> Refresh Verification
+                    </button>
+                </form>
+            </div>
+        </div>
+        <div class="card-body p-4">
+            <!-- Headline Status Banner -->
+            <div class="alert alert-<?= $isClear ? 'success' : ($isOutstanding ? 'danger' : 'warning') ?> d-flex align-items-center justify-content-between gap-3 mb-3">
+                <div class="d-flex align-items-center gap-2">
+                    <i class="bi <?= $isClear ? 'bi-check-circle-fill' : ($isOutstanding ? 'bi-exclamation-triangle-fill' : 'bi-exclamation-circle-fill') ?> fs-4"></i>
+                    <div>
+                        <h6 class="fw-bold mb-0"><?= htmlspecialchars($snap['summary_headline'], ENT_QUOTES, 'UTF-8') ?></h6>
+                        <small class="d-block opacity-75">
+                            Source System: <strong><?= htmlspecialchars($snap['source_system_name'], ENT_QUOTES, 'UTF-8') ?></strong>
+                            <?php if (!empty($snap['source_reference_code'])): ?>
+                                &bull; Source Ref: <code><?= htmlspecialchars($snap['source_reference_code'], ENT_QUOTES, 'UTF-8') ?></code>
+                            <?php endif; ?>
+                            &bull; Last Synchronized: <?= date('M d, Y H:i:s', strtotime($snap['last_sync_timestamp'])) ?>
+                        </small>
+                    </div>
+                </div>
+                <span class="badge bg-<?= $isClear ? 'success' : ($isOutstanding ? 'danger' : 'warning text-dark') ?> fs-6 text-uppercase px-3 py-2">
+                    <?= htmlspecialchars($snap['verification_status'], ENT_QUOTES, 'UTF-8') ?>
+                </span>
+            </div>
+
+            <!-- Record Items Table -->
+            <?php if (!empty($items)): ?>
+                <div class="table-responsive">
+                    <table class="table table-custom align-middle mb-0 small">
+                        <thead>
+                            <tr>
+                                <th>Item Identifier</th>
+                                <th>Record Title & Description</th>
+                                <th>Status</th>
+                                <th>Obligation Amount</th>
+                                <th>Issue Date</th>
+                                <th>Due Date</th>
+                                <th>Return / Settlement Date</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <?php foreach ($items as $item): ?>
+                                <tr class="<?= $item['status'] === 'OUTSTANDING' || $item['status'] === 'OVERDUE' ? 'table-danger' : '' ?>">
+                                    <td class="font-monospace fw-semibold"><?= htmlspecialchars($item['item_identifier'], ENT_QUOTES, 'UTF-8') ?></td>
+                                    <td>
+                                        <div class="fw-semibold text-dark"><?= htmlspecialchars($item['item_title'], ENT_QUOTES, 'UTF-8') ?></div>
+                                        <small class="text-muted"><?= htmlspecialchars($item['record_type'], ENT_QUOTES, 'UTF-8') ?></small>
+                                    </td>
+                                    <td>
+                                        <span class="badge bg-<?= in_array($item['status'], ['CLEAR', 'PAID', 'RETURNED'], true) ? 'success' : 'danger' ?>">
+                                            <?= htmlspecialchars($item['status'], ENT_QUOTES, 'UTF-8') ?>
+                                        </span>
+                                    </td>
+                                    <td class="fw-bold <?= (float)$item['obligation_amount'] > 0 ? 'text-danger' : 'text-muted' ?>">
+                                        <?= (float)$item['obligation_amount'] > 0 ? number_format((float)$item['obligation_amount'], 2) . ' ETB' : '0.00 ETB' ?>
+                                    </td>
+                                    <td><?= !empty($item['issue_date']) ? htmlspecialchars($item['issue_date'], ENT_QUOTES, 'UTF-8') : '—' ?></td>
+                                    <td><?= !empty($item['due_date']) ? htmlspecialchars($item['due_date'], ENT_QUOTES, 'UTF-8') : '—' ?></td>
+                                    <td><?= !empty($item['return_date']) ? htmlspecialchars($item['return_date'], ENT_QUOTES, 'UTF-8') : '<span class="text-muted">Pending</span>' ?></td>
+                                </tr>
+                            <?php endforeach; ?>
+                        </tbody>
+                    </table>
+                </div>
+            <?php else: ?>
+                <div class="p-3 bg-light rounded-3 text-center text-muted">
+                    <i class="bi bi-info-circle me-1"></i> No individual record obligations found for this student.
+                </div>
+            <?php endif; ?>
+        </div>
+    </div>
+<?php endif; ?>
+
 <!-- 15 Stages Progression & Audit Trail -->
 <div class="card gc-card shadow-sm mb-4">
     <div class="card-header bg-white py-3 border-bottom">

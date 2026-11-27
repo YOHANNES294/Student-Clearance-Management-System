@@ -4,7 +4,7 @@
 
 return [
     // App & Brand
-    'app_name' => 'Global College Ambo',
+    'app_name' => 'Global College Clearance Management System',
     'app_title' => 'Student Clearance Management System',
     'app_short_name' => 'GC Clearance',
     'campus_title' => 'Ambo Campus • Oromia, Ethiopia',

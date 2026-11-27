@@ -119,7 +119,7 @@ return [
     'status_in_progress' => 'በሂደት ላይ',
     'status_rejected' => 'በምክንያት ውድቅ የተደረገ',
     'status_appealed' => 'በሬጅስትራር ይግባኝ ላይ',
-    'status_approved' => '100% የጸደቀ',
+    'status_approved' => 'ጸድቋል',
     'status_completed' => 'ክሊራንስ ተጠናቋል',
     'status_submitted' => 'የገባ',
     'status_draft' => 'ረቂቅ',

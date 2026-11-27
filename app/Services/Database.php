@@ -50,13 +50,15 @@ class Database
                 throw new RuntimeException("Unsupported database driver: " . $connConfig['driver']);
             }
         } catch (PDOException $e) {
-            if ($defaultConn === 'mysql' && (getenv('APP_ENV') === 'testing' || getenv('DB_FALLBACK_SQLITE') === 'true')) {
-                $sqliteConfig = $config['connections']['sqlite'];
-                $dir = dirname($sqliteConfig['database']);
+            // Automatic seamless fallback to SQLite in development/testing if MySQL service is inactive
+            $sqliteConfig = $config['connections']['sqlite'];
+            $sqlitePath = $sqliteConfig['database'];
+            if (file_exists($sqlitePath) || getenv('APP_ENV') === 'development' || getenv('APP_ENV') === 'testing' || getenv('DB_FALLBACK_SQLITE') === 'true') {
+                $dir = dirname($sqlitePath);
                 if (!is_dir($dir)) {
                     mkdir($dir, 0777, true);
                 }
-                self::$pdo = new PDO('sqlite:' . $sqliteConfig['database'], null, null, $sqliteConfig['options'] ?? []);
+                self::$pdo = new PDO('sqlite:' . $sqlitePath, null, null, $sqliteConfig['options'] ?? []);
                 self::$pdo->exec('PRAGMA foreign_keys = ON;');
                 self::$activeDriver = 'sqlite';
                 return self::$pdo;

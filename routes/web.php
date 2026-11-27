@@ -3,6 +3,8 @@
 use App\Controllers\AdminController;
 use App\Controllers\AppealController;
 use App\Controllers\AuthController;
+use App\Controllers\EmployeeManagementController;
+use App\Controllers\IntegrationDashboardController;
 use App\Controllers\LanguageController;
 use App\Controllers\NotificationController;
 use App\Controllers\OfficeApprovalController;
@@ -79,6 +81,7 @@ Router::get('/office/requests/{id}', [OfficeApprovalController::class, 'reviewRe
 Router::post('/office/requests/{id}/approve', [OfficeApprovalController::class, 'approve'])->middleware(['auth', 'role:office_staff', 'csrf']);
 Router::post('/office/requests/{id}/reject', [OfficeApprovalController::class, 'reject'])->middleware(['auth', 'role:office_staff', 'csrf']);
 Router::get('/office/history', [OfficeApprovalController::class, 'history'])->middleware(['auth', 'role:office_staff']);
+Router::post('/office/requests/{id}/refresh-verification', [OfficeApprovalController::class, 'refreshVerification'])->middleware(['auth', 'role:office_staff', 'csrf']);
 
 // Registrar Routes (Accessible by Registrar and Admin)
 Router::get('/registrar/dashboard', [RegistrarController::class, 'dashboard'])->middleware(['auth', 'role:registrar,admin']);
@@ -109,3 +112,15 @@ Router::post('/admin/password-resets/{id}', [AdminController::class, 'decidePass
 Router::get('/admin/settings', [AdminController::class, 'settings'])->middleware(['auth', 'role:admin']);
 Router::post('/admin/settings', [AdminController::class, 'updateSettings'])->middleware(['auth', 'role:admin', 'csrf']);
 Router::get('/admin/audit-logs', [AdminController::class, 'auditLogs'])->middleware(['auth', 'role:admin']);
+
+// Institutional Data Integrations & HR Sync Routes
+Router::get('/admin/integrations', [IntegrationDashboardController::class, 'index'])->middleware(['auth', 'role:admin']);
+Router::post('/admin/integrations/health', [IntegrationDashboardController::class, 'checkHealth'])->middleware(['auth', 'role:admin', 'csrf']);
+Router::post('/admin/integrations/sync/{id}', [IntegrationDashboardController::class, 'syncSource'])->middleware(['auth', 'role:admin', 'csrf']);
+
+Router::get('/admin/employees', [EmployeeManagementController::class, 'index'])->middleware(['auth', 'role:admin']);
+Router::get('/admin/employees/create', [EmployeeManagementController::class, 'showCreate'])->middleware(['auth', 'role:admin']);
+Router::post('/admin/employees/store', [EmployeeManagementController::class, 'store'])->middleware(['auth', 'role:admin', 'csrf']);
+Router::post('/admin/employees/sync', [EmployeeManagementController::class, 'sync'])->middleware(['auth', 'role:admin', 'csrf']);
+Router::post('/admin/employees/assign-role', [EmployeeManagementController::class, 'assignRole'])->middleware(['auth', 'role:admin', 'csrf']);
+Router::post('/admin/employees/{id}/toggle', [EmployeeManagementController::class, 'toggleStatus'])->middleware(['auth', 'role:admin', 'csrf']);

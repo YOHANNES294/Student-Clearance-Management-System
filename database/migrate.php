@@ -32,6 +32,9 @@ if (isset($options['seed']) || isset($options['fresh'])) {
     seedDatabase();
 }
 
+// Run institutional integration schema migration
+require __DIR__ . '/migrate_integrations.php';
+
 echo "Database migration completed successfully!" . PHP_EOL;
 
 function initMysqlDatabase(): void

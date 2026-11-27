@@ -8,6 +8,7 @@ use App\Helpers\Session;
 use App\Models\User;
 use App\Services\ApprovalEngine;
 use App\Services\Database;
+use App\Services\Integrations\OfficeDataIntegrationService;
 
 class OfficeApprovalController
 {
@@ -205,6 +206,25 @@ class OfficeApprovalController
             ['crid' => $requestId]
         );
 
+        // Fetch authoritative institutional verification snapshot for this specific office
+        $verificationData = null;
+        try {
+            $userContext = [
+                'id' => $userId,
+                'role' => Session::userRole(),
+                'office_id' => (int)$office['office_id'],
+                'department_id' => $office['department_id'] ? (int)$office['department_id'] : null,
+                'office_sequence' => (int)$office['sequence_number'],
+            ];
+            $verificationData = OfficeDataIntegrationService::getVerificationForReview(
+                $requestId,
+                (int)$office['office_id'],
+                $userContext
+            );
+        } catch (\Throwable $e) {
+            error_log("Error retrieving verification for review: " . $e->getMessage());
+        }
+
         Response::view('office.review', [
             'layout' => 'app',
             'pageTitle' => "Review Request #{$clearanceRequest['request_number']}",
@@ -214,7 +234,36 @@ class OfficeApprovalController
             'isMyTurn' => $isMyTurn,
             'allStages' => $allStages,
             'history' => $history,
+            'verification' => $verificationData,
         ]);
+    }
+
+    public function refreshVerification(Request $request, string $id): void
+    {
+        $userId = Session::userId();
+        $office = $this->getStaffOfficeAssignment($userId);
+        $requestId = (int)$id;
+
+        $userContext = [
+            'id' => $userId,
+            'role' => Session::userRole(),
+            'office_id' => (int)$office['office_id'],
+            'department_id' => $office['department_id'] ? (int)$office['department_id'] : null,
+            'office_sequence' => (int)$office['sequence_number'],
+        ];
+
+        try {
+            $result = OfficeDataIntegrationService::refreshVerification(
+                $requestId,
+                (int)$office['office_id'],
+                $userContext
+            );
+            Session::flash('success', "Institutional records refreshed: " . ($result['snapshot']['summary_headline'] ?? 'Snapshot updated.'));
+        } catch (\Throwable $e) {
+            Session::flash('error', "Failed to refresh records: " . $e->getMessage());
+        }
+
+        Response::redirect("/office/requests/{$requestId}");
     }
 
     public function approve(Request $request, string $id): void

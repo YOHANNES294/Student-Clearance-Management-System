@@ -64,6 +64,46 @@
     </div>
 </div>
 
+<!-- Institutional Integrations Quick Access Banner -->
+<div class="row g-3 mb-4">
+    <div class="col-md-6">
+        <div class="card gc-card shadow-sm border-start border-primary border-4 p-3">
+            <div class="d-flex justify-content-between align-items-center">
+                <div class="d-flex align-items-center gap-3">
+                    <div class="bg-primary-subtle text-primary p-3 rounded-3">
+                        <i class="bi bi-hdd-network fs-3"></i>
+                    </div>
+                    <div>
+                        <h6 class="fw-bold mb-1">Institutional Systems Integration</h6>
+                        <small class="text-muted">17 Connected Sources (SIS, HRMS, and 15 Office Connectors)</small>
+                    </div>
+                </div>
+                <a href="/admin/integrations" class="btn btn-sm btn-primary">
+                    Manage Integrations &rarr;
+                </a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card gc-card shadow-sm border-start border-info border-4 p-3">
+            <div class="d-flex justify-content-between align-items-center">
+                <div class="d-flex align-items-center gap-3">
+                    <div class="bg-info-subtle text-info p-3 rounded-3">
+                        <i class="bi bi-person-badge fs-3"></i>
+                    </div>
+                    <div>
+                        <h6 class="fw-bold mb-1">HR Employee Directory & Sync</h6>
+                        <small class="text-muted">Authoritative staff sync, transfer detection & suspensions</small>
+                    </div>
+                </div>
+                <a href="/admin/employees" class="btn btn-sm btn-info text-white">
+                    HR Employees &rarr;
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
 <div class="row g-4">
     <div class="col-lg-8">
         <div class="card gc-card shadow-sm">

@@ -71,6 +71,12 @@ $currentPath = (new Request())->getPath();
         <a href="/admin/users" class="nav-link <?= str_starts_with($currentPath, '/admin/users') ? 'active' : '' ?>">
             <i class="bi bi-people-fill"></i> <?= __('users_management') ?>
         </a>
+        <a href="/admin/integrations" class="nav-link <?= str_starts_with($currentPath, '/admin/integrations') ? 'active' : '' ?>">
+            <i class="bi bi-hdd-network-fill"></i> Institutional Integrations
+        </a>
+        <a href="/admin/employees" class="nav-link <?= str_starts_with($currentPath, '/admin/employees') ? 'active' : '' ?>">
+            <i class="bi bi-person-badge-fill"></i> HR Employees & Sync
+        </a>
         <a href="/admin/offices" class="nav-link <?= $currentPath === '/admin/offices' ? 'active' : '' ?>">
             <i class="bi bi-building"></i> <?= __('offices') ?>
         </a>

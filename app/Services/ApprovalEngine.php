@@ -112,6 +112,13 @@ class ApprovalEngine
 
             AuditService::log('CLEARANCE_REQUEST_CREATED', 'clearance_request', $requestId, "Request #{$requestNumber}");
 
+            // Automatically trigger relevant institutional office data retrieval & snapshot initialization
+            try {
+                \App\Services\Integrations\OfficeDataIntegrationService::initializeClearanceSnapshots($requestId, $studentId);
+            } catch (\Throwable $e) {
+                error_log("Institutional integration initialization warning: " . $e->getMessage());
+            }
+
             return [
                 'id' => $requestId,
                 'request_number' => $requestNumber,
