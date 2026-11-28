@@ -86,6 +86,7 @@ class TestRunner
         // Invalid Password
         $resBad = AuthService::login('admin', 'WrongPass123!');
         $this->assert($resBad['success'] === false, 'Invalid password rejected');
+        User::resetFailedLogins(1);
 
         // Unknown User
         $resUnknown = AuthService::login('unknown_user_999', 'Password@123');
