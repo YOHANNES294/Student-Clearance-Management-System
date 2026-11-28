@@ -4,6 +4,7 @@
 
 return [
     // App & Brand
+    'login_title' => 'ግባ — ግሎባል ኮሌጅ አምቦ',
     'app_name' => 'ግሎባል ኮሌጅ አምቦ',
     'app_title' => 'የተማሪዎች ክሊራንስ ማኔጅመንት ሲስተም',
     'app_short_name' => 'ግሎባል ክሊራንስ',

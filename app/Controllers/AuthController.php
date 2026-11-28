@@ -12,7 +12,7 @@ class AuthController
     public function showLogin(Request $request): void
     {
         Response::view('auth.login', [
-            'layout' => 'auth',
+            'layout' => false,
             'pageTitle' => __('login_title'),
         ]);
     }

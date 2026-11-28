@@ -4,6 +4,7 @@
 
 return [
     // App & Brand
+    'login_title' => 'Sign In — Global College Ambo',
     'app_name' => 'Global College Clearance Management System',
     'app_title' => 'Student Clearance Management System',
     'app_short_name' => 'GC Clearance',

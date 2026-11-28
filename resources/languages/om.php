@@ -4,6 +4,7 @@
 
 return [
     // App & Brand
+    'login_title' => 'Seeni — Kolleejjii Giiloobaal Amboo',
     'app_name' => 'Koolleejjii Gloobaal Amboo',
     'app_title' => 'Sirna Bulchiinsa Qulqullina Barattootaa',
     'app_short_name' => 'Qulqullina Giiloobaal',
